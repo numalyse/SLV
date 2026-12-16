@@ -336,6 +336,9 @@ void MainWindow::openProjectAction()
             
             [&projManager]() { 
                 projManager.saveProject(false); 
+                if (projManager.needSave()) {
+                    return;
+                }
                 projManager.openProject();
             },
             
@@ -363,6 +366,9 @@ void MainWindow::openMediaAction()
             
             [this, &projManager]() { 
                 projManager.saveProject(false); 
+                if (projManager.needSave()) {
+                    return;
+                }
                 this->selectAndLoadMediaFiles(); 
             },
             
@@ -574,6 +580,10 @@ void MainWindow::closeEvent(QCloseEvent *event)
             [event]() { 
                 ProjectManager& projManager = ProjectManager::instance();
                 projManager.saveProject(false); 
+                if (projManager.needSave()) {
+                    event->ignore();
+                    return;
+                }
                 event->accept();
             },
             [event]() { 
@@ -641,9 +651,13 @@ void MainWindow::changeArrangementWithSaveCheck(PlayerLayoutArrangement arrangem
             this, 
             prefManager.getText("dialog_save_project_dialog_title"),
             prefManager.getText("dialog_save_project_dialog_text"),
-            [arrangement]() { 
+            [this, arrangement]() { 
                 ProjectManager& projManager = ProjectManager::instance();
                 projManager.saveProject(false); 
+                if (projManager.needSave()) {
+                    m_viewGridBtn->setButtonState(true);
+                    return;
+                }
                 emit SignalManager::instance().newArrangementRequested(arrangement);
             },
             [arrangement]() { 

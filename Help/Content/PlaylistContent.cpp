@@ -11,12 +11,35 @@ PlaylistContent::PlaylistContent(QWidget* parent)
     : CategoryBase("help_menu_playlist_category", parent)
 {    
     QString presentationTitle = "help_menu_presentation_label";
-    QString openPlaylist = "help_menu_open_playlist_label";
+    QString openPlaylistTitle = "help_menu_open_playlist_label";
+    QString infoElemPlaylistTitle = "help_menu_manage_playlist_label";
+    QString manageElemPlaylistTitle = "help_menu_manage_playlist_label";
+    QString controlsPlaylistTitle = "help_menu_manage_playlist_label";
     QString managePlaylistTitle = "help_menu_manage_playlist_label";
 
     addSubcategory(
         presentationTitle,
         presentation(presentationTitle)
+    );
+
+    addSubcategory(
+        openPlaylistTitle,
+        openPlaylist(openPlaylistTitle)
+    );
+
+    addSubcategory(
+        infoElemPlaylistTitle,
+        infoElemPlaylist(infoElemPlaylistTitle)
+    );
+
+    addSubcategory(
+        manageElemPlaylistTitle,
+        manageElemPlaylist(manageElemPlaylistTitle)
+    );
+
+    addSubcategory(
+        controlsPlaylistTitle,
+        controlsPlaylist(controlsPlaylistTitle)
     );
 
     addSubcategory(
@@ -70,6 +93,38 @@ QWidget* PlaylistContent::presentation(const QString& subcategoryName)
     });
 
     widget->addImage("navpanel_playlist");
+
+    return widget;
+}
+
+QWidget* PlaylistContent::openPlaylist(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* PlaylistContent::infoElemPlaylist(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* PlaylistContent::manageElemPlaylist(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* PlaylistContent::controlsPlaylist(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
 
     return widget;
 }

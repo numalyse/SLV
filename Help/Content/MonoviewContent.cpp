@@ -256,6 +256,62 @@ QWidget* MonoviewContent::controlMedia(const QString& subcategoryName)
     return widget;
 }
 
+QWidget* MonoviewContent::paramMedia(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::zoomMedia(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::altMedia(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::drawingMode(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::compoRules(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::screenshot(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
+QWidget* MonoviewContent::recording(const QString& subcategoryName)
+{
+    auto* widget = new ContentBase(this, categoryName(), subcategoryName);
+
+
+    return widget;
+}
+
 QWidget* MonoviewContent::extractSequence(const QString& subcategoryName)
 {
     auto* widget = new ContentBase(this, categoryName(), subcategoryName);
